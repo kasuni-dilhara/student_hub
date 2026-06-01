@@ -2,6 +2,24 @@
 
 Node.js + Express + MongoDB backend for the Student Productivity Hub.
 
+## Frontend
+
+The React frontend lives in the `frontend/` folder and talks to this API.
+
+Run it separately:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+If your backend is not on `http://localhost:5000`, create `frontend/.env` with:
+
+```env
+VITE_API_URL=http://localhost:5000
+```
+
 ## Stack
 
 - Node.js
