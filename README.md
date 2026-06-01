@@ -1,106 +1,41 @@
-# Student Hub Backend
+# Student Hub
 
-Node.js + Express + MongoDB backend for the Student Productivity Hub.
+Monorepo-style layout that separates backend and frontend code.
 
-## Frontend
+Structure
+- `backend/` — Node.js + Express API (server, controllers, models, routes)
+- `frontend/` — Vite + React app
+- `postman/` — Postman collection
 
-The React frontend lives in the `frontend/` folder and talks to this API.
-
-Run it separately:
-
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-If your backend is not on `http://localhost:5000`, create `frontend/.env` with:
-
-```env
-VITE_API_URL=http://localhost:5000
-```
-
-## Stack
-
-- Node.js
-- Express.js
-- MongoDB + Mongoose
-- JWT authentication
-- bcrypt
-- dotenv
-- cors
-
-## Setup
-
-1. Install dependencies:
+Quick start
+1. Backend: install and run from the repo root
 
 ```bash
-npm install
+npm --prefix backend install
+npm run dev:backend
 ```
 
-2. Create a `.env` file from `.env.example`:
-
-```env
-PORT=5000
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_secret_key
-```
-
-3. Run the server:
+2. Frontend: install and run from the repo root
 
 ```bash
-npm run dev
+npm --prefix frontend install
+npm run dev:frontend
 ```
 
-## API routes
-
-- `POST /api/auth/register`
-- `POST /api/auth/login`
-- `GET /api/auth/me`
-- `GET /api/tasks`
-- `POST /api/tasks`
-- `PUT /api/tasks/:id`
-- `DELETE /api/tasks/:id`
-- `GET /api/assignments`
-- `POST /api/assignments`
-- `PUT /api/assignments/:id`
-- `DELETE /api/assignments/:id`
-- `GET /api/notes`
-- `POST /api/notes`
-- `PUT /api/notes/:id`
-- `DELETE /api/notes/:id`
-- `GET /api/timetable`
-- `POST /api/timetable`
-- `PUT /api/timetable/:id`
-- `DELETE /api/timetable/:id`
-- `GET /api/gpa`
-- `GET /api/gpa/summary`
-- `POST /api/gpa`
-- `PUT /api/gpa/:id`
-- `DELETE /api/gpa/:id`
-
-## List filters
-
-The list endpoints support pagination and search:
-
-- `GET /api/tasks?page=1&limit=20&search=exam`
-- `GET /api/assignments?page=1&limit=20&search=math`
-- `GET /api/notes?page=1&limit=20&search=lecture`
-- `GET /api/timetable?page=1&limit=20&search=monday`
-- `GET /api/gpa?page=1&limit=20&search=A`
-
-Optional filters also exist for some resources, such as `status`, `priority`, and `day`.
-
-## Smoke test
-
-Run the included smoke test after starting the server:
+Helper scripts (root)
 
 ```bash
-npm run smoke
+npm run dev:backend     # run backend dev server (nodemon)
+npm run dev:frontend    # run frontend dev server (vite)
+npm run build:frontend  # build frontend
+npm run start:backend   # start backend (production)
+npm run smoke           # run backend smoke tests
 ```
 
-## Notes
+Environment
+- Copy `backend/.env.example` → `backend/.env` and set `MONGO_URI`, `JWT_SECRET` and `PORT`.
+- Copy `frontend/.env.example` → `frontend/.env` and set `VITE_API_URL` if needed.
 
-- All module routes are protected with JWT middleware.
-- Records are scoped to the logged-in user, with admin access allowed for full visibility.
-- Replace the placeholder MongoDB URI with your Atlas connection string before running the app.
+Notes
+- Backend scripts, dependencies and tests are now under `backend/package.json`.
+- Frontend remains in `frontend/` and is unchanged.
